@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2d6a8f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Side by Side">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Side by Side: Social Skills Roadmap for Parents</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f7;--card:#fff;--ink:#1b2e38;--mute:#5b6e78;--line:#d9e3e8;--ac:#2d6a8f;--acs:#dcebf4;--ok:#3d8a5a;--oks:#dff1e6;--pr:#b9791c;--prs:#fbeccd;--btn:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121c22;--card:#1a2830;--ink:#e6eef2;--mute:#98aab3;--line:#2d3f49;--ac:#7bb6d9;--acs:#21394a;--ok:#78c796;--oks:#1d3a2a;--pr:#e8b25c;--prs:#403217;--btn:#1a2830;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121c22;--card:#1a2830;--ink:#e6eef2;--mute:#98aab3;--line:#2d3f49;--ac:#7bb6d9;--acs:#21394a;--ok:#78c796;--oks:#1d3a2a;--pr:#e8b25c;--prs:#403217;--btn:#1a2830;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.7rem;line-height:1.2;margin:8px 0 6px}
+h2,h3{line-height:1.3;margin:0}
+p{margin:0 0 10px}
+.sub{color:var(--mute);margin-bottom:16px}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;display:flex;margin:8px 0 6px}
+.bar i{display:block;height:100%}
+.tabs{display:flex;gap:6px;margin:0 0 16px}
+.tabs button{flex:1;padding:11px 6px;border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.lv{margin:22px 0 8px}
+.lv h2{font-size:1.15rem}
+.lv span{color:var(--mute);font-size:.95rem}
+.path{border-left:3px solid var(--line);margin-left:9px;padding-left:16px}
+.sk{position:relative;margin:0 0 8px}
+.sk::before{content:"";position:absolute;left:-26px;top:15px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.sk.s1::before{border-color:var(--pr);background:var(--pr)}
+.sk.s2::before{border-color:var(--ok);background:var(--ok)}
+.row{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.row b{font-weight:700}
+.tag{font-size:.85rem;padding:2px 9px;border-radius:20px;background:var(--acs);color:var(--ac);white-space:nowrap}
+.s1 .tag{background:var(--prs);color:var(--pr)}.s2 .tag{background:var(--oks);color:var(--ok)}
+.det{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:6px}
+.det h3{font-size:1rem;margin:14px 0 4px;color:var(--ac)}
+.det ul,.det ol{margin:0 0 6px;padding-left:22px}
+.det li{margin-bottom:4px}
+.ask{background:var(--acs);border-radius:10px;padding:10px 12px}
+.st{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
+.st button{padding:9px 12px;border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}
+.st button[aria-pressed=true]{border-color:var(--ac);background:var(--acs);font-weight:700}
+textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:var(--bg);color:var(--ink)}
+.nx{color:var(--mute);font-size:.95rem;margin-top:10px}
+.link{background:none;border:0;color:var(--ac);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.out{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.95rem}
+.cta{padding:12px 16px;border:0;border-radius:10px;background:var(--ac);color:var(--bg);font:inherit;font-weight:700;cursor:pointer;margin:10px 0}
+.foot{color:var(--mute);font-size:.88rem;margin-top:28px}
+.lvh{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border:1px solid var(--line);background:var(--card);border-radius:14px;font:inherit;color:var(--ink);cursor:pointer;margin-top:12px;text-align:left}
+.lvh .sub{margin:0;font-size:.92rem}
+.big{font-size:2rem;line-height:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.tile{text-align:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 8px 10px;font:inherit;color:var(--ink);cursor:pointer}
+.tile .ic{font-size:2.4rem;display:block;line-height:1.2}
+.tile b{display:block;font-size:.95rem;line-height:1.25;margin:4px 0}
+.tile.s1{border-color:var(--pr)}.tile.s2{border-color:var(--ok)}.tile[aria-expanded=true]{background:var(--acs)}
+.sec{display:flex;gap:6px;overflow-x:auto;margin:10px 0}
+.sec button{flex:1 0 auto;padding:9px 14px;border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:20px;font:inherit;cursor:pointer;white-space:nowrap}
+.sec button[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.bub{display:flex;gap:8px;align-items:flex-start;margin:8px 0}
+.bub.c{flex-direction:row-reverse}
+.av{font-size:1.6rem}
+.bub div{background:var(--acs);border-radius:14px;padding:8px 12px;max-width:80%}
+.bub.c div{background:var(--oks)}
+.cap{text-align:center;color:var(--mute);font-style:italic;font-size:.95rem;margin:8px 0}
+.ch{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.fx{background:var(--oks);border-radius:8px;padding:8px 10px;margin-top:6px}
+.dt{display:flex;gap:10px;align-items:center}
+#dt{scroll-margin-top:12px}
+#rep{display:none}
+@media print{main>*{display:none!important}main>#rep{display:block!important}body{background:#fff;color:#000;font-size:12pt}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body><main>
+<h1>Side by Side</h1>
+<p class="sub" style="margin-bottom:4px"><b>Social skills, one step at a time.</b></p>
+<p class="sub">Know where your child is, what to practice next, and what to ask their therapist or teacher.</p>
+<div class="prog" id="prog"></div>
+<div class="tabs" role="group" aria-label="Sections">
+<button data-t="road" onclick="tab('road')">Roadmap</button>
+<button data-t="next" onclick="tab('next')">What’s next</button>
+<button data-t="talk" onclick="tab('talk')">Talk to the team</button></div>
+<div id="app"></div>
+<div id="rep"></div>
+<p class="foot">This is a guide for parents, not medical or therapy advice. Every child develops differently, skills can come in a different order, and progress is rarely a straight line. Your child’s therapist or teacher knows them best. Your progress and notes are saved on this device and browser only. Use the backup code on the “Talk to the team” tab to keep a copy or move to a new phone.</p>
+</main>
+<script>
+const LV=[["Level 1: Noticing people","Attention, looking and first hellos"],["Level 2: Playing together","Copying, turns, asking and waiting"],["Level 3: Talking and feeling","Conversation and understanding emotions"],["Level 4: Making friends","Joining in, sharing and playdates"],["Level 5: Deeper connection","Other people’s minds, conflict and independence"]];
+const S=[
+[0,"Responding to their name","Turning toward a person when called is the base for almost every later skill.","Say their name once, calmly, from about 3 feet away, and reward any look or turn|Pair the name with something fun (bubbles, a tickle, a snack)|Add distance slowly: across the room, then from another room","Turns or looks within a few seconds, about 4 of 5 tries|Works with different family members|Still works when they are mildly busy","How do you measure name response in sessions, and what level of prompting are they at?"],
+[0,"Shared attention (looking where you look)","Following a point or gaze, and showing you things, is how children learn to share interest.","Point at a bird, truck or toy and say “look!”|Read a picture book together and take turns pointing|Hold up a toy, pause and wait for them to look at you","Follows your point to the thing|Points to show you something, not only to ask for it|Glances back at you to share excitement","Is joint attention a current goal? What can we do at book and play time?"],
+[0,"Comfortable eye contact","Eye contact is one social signal, but comfort matters. Looking near the face can work just as well, and forcing it can backfire.","Play peekaboo and silly faces so looking at you is fun|Hold a favorite item near your face for a moment|Teach that looking at the nose, forehead or the person’s direction is fine","Brief glances during greetings or requests|Not distressed when asked to look|Can show they are listening in their own way","Is eye contact a goal, or is showing listening a better target? How do we avoid forcing it?"],
+[0,"Basic greetings: hi and bye","A greeting opens every interaction and is an easy early win.","Practice at the door daily with family: wave, “hi”, “bye”|Use a puppet or toy to model it first|Use a picture card as a cue, then fade it","Waves or says hi when prompted|Sometimes does it without a prompt|Greets familiar adults and a peer","Which greeting form fits them (word, wave, sign, device), and who should we practice with?"],
+[1,"Copying and playing alongside","Imitation is how children learn play and social moves. Playing near others comes before playing with them.","Copy what they do with a toy, then invite them to copy you|Sit side by side with the same toy and play in parallel|Sing action songs and pause for them to continue","Copies simple actions|Tolerates another child nearby|Notices what a person next to them is doing","Which imitation skills are they working on? What toys or songs should we use?"],
+[1,"Turn taking","Taking turns is the building block of conversation, games and friendship.","Roll a ball back and forth, saying “my turn, your turn”|Use a visual turn card or a token|Play a simple game with very short rounds","Waits a short time for their turn|Hands the item over|Accepts when the turn ends without a meltdown","How long a wait are they ready for? What does the turn cue look like at school?"],
+[1,"Asking for things and for help","Being able to ask lowers frustration and gives them a way to connect.","Put a favorite item slightly out of reach and wait for a request|Teach one “help please” way: word, sign or picture|Grant early requests quickly to build the habit","Requests items without crying or grabbing|Asks for help when stuck|Uses the same method across settings","What communication method is the team using, so we use the same one at home?"],
+[1,"Waiting and hearing “not now”","Everyday social life needs waiting and flexibility.","Use a visual timer so waiting is concrete|Use a first-then board (“first snack, then iPad”)|Practice tiny waits and praise them","Waits a minute with a visual support|Accepts “not now” with some calm|Recovers faster after a disappointment","What calming steps work at school, so we can match them?"],
+[2,"Answering and asking simple questions","Questions are the main currency of conversation.","Ask one or two easy questions in routines (“What do you want?”)|Model asking back: “What’s your favorite?”|Use question cards at dinner","Answers common questions about themselves|Asks a simple question, with or without a prompt|Understands what, who and where","Which question types are hardest (why, when, how)? What prompts do you use?"],
+[2,"Back-and-forth conversation","Conversation is trading ideas, not only facts.","Trade one sentence each, like a ping-pong game|Pass an object to show whose turn it is to talk|Start with their favorite topic, then add one related idea","Stays on a topic for two or three exchanges|Adds a comment, not only an answer|Notices when the other person wants a turn","Is scripting or topic-staying a focus? How do we encourage but not cut off their interests?"],
+[2,"Recognizing and naming feelings","Understanding feelings in themselves and others comes before empathy and friendship repair.","Name feelings in books and shows: “He looks sad. Why?”|Make faces in a mirror and match them|Do a daily feelings check-in with a chart","Names happy, sad, angry, scared|Points to the feeling on a chart|Starts to link a feeling to a cause","Which feelings words or tools (scales, charts) are used at school?"],
+[2,"Personal space and a listening body","Knowing how close to stand and how to show listening helps peers feel comfortable.","Use a hula hoop or arm’s-length rule for space|Role-play with a stuffed animal|Praise “listening” in their way: still enough to hear, turned toward the speaker","Keeps arm’s length from peers most of the time|Turns toward a speaker|Accepts a gentle reminder","What cues do you use for space and listening so we can use the same words?"],
+[3,"Joining play","Entering a game is a big step and often the hardest part of making friends.","Teach a script: “Can I play?” or “Can I have a turn?”|Watch other children together and comment on what they are doing|Start with one calm, kind peer","Watches then approaches a peer|Uses their script or sign|Handles a “no” without leaving upset","Is there a peer buddy or lunch group we could use? How do they join play at recess?"],
+[3,"Sharing and cooperating","Shared play needs trading, compromise and teamwork.","Build something together (blocks, a puzzle) with shared jobs|Practice trading: “you play with this, then I play”|Praise specific sharing moments","Shares during structured play|Takes on a shared task|Accepts a compromise with support","What shared-activity goals are in their plan, and can we mirror them at home?"],
+[3,"Winning, losing and making mistakes","Being a good sport and bouncing back keeps friendships going.","Play quick games where losing is low-stakes|Teach “good game” and a calming phrase|Model your own mistakes calmly: “Oops, I’ll try again”","Finishes a game after losing|Says or shows a good-sport response|Recovers within a few minutes","How is frustration handled in sessions, and what do you want us to say or do?"],
+[3,"Playdates and building friendships","Friendship grows from repeated, comfortable time together.","Start with a short, structured playdate (30 to 45 minutes) with one child|Plan around a shared interest|Have an end signal and a quiet break space","Enjoys part of a playdate|Shows interest in the same child again|Asks for or remembers a friend","Are there peers they connect with at school? Can you help set up a first playdate?"],
+[4,"Seeing other people’s point of view","Understanding that others know and feel different things is the base for empathy and fair play.","Ask “what does she think?” in stories and shows|Play hide and seek to show others do not see what you see|Talk about why someone might feel or act a certain way","Guesses what another person wants or feels|Sees that others may know different things|Adjusts to a friend’s wish","What perspective-taking programs or social stories are in use at school?"],
+[4,"Tone, jokes, sarcasm and figurative language","Much of social meaning sits in tone and non-literal words, which can be confusing and lead to being teased.","Explain one idiom a week (“piece of cake”) with a picture|Practice tone: say one sentence happy, angry, joking|Teach “Are you joking?” as a safe question","Understands common idioms|Spots a joke from tone or a smile|Asks when unsure","How do they handle jokes and teasing at school, and what can we practice?"],
+[4,"Conflict, apologies and repair","Disagreements are normal. Repairing them keeps friends.","Role-play a disagreement and a fair fix|Teach “I felt… when… I need…”|Practice a real apology: what happened and how to fix it","Names the problem in words|Offers or accepts an apology|Chooses to ask an adult when stuck","What is the plan when a peer conflict happens? Who should they go to?"],
+[4,"Keeping friends and online safety","Friendship takes give and take, and online chats add new rules.","Talk about reciprocity: asking about them, not only my topic|Practice texting and group chat manners together|Set clear rules for sharing information and meeting online contacts","Asks about the friend’s interests|Keeps in touch with a friend|Knows to tell a trusted adult about anything uncomfortable online","How do they get on with peers in group chats, and are there online-safety lessons?"],
+[4,"Speaking up for themselves","Being able to say no, ask for a break and tell a trusted adult builds independence and safety.","Role-play “No, thank you” and “I need a break”|Make a list of trusted adults|Practice what to do if someone is unkind","Says no politely|Asks for a break|Names who they would tell","How are they taught self-advocacy and safety, and how do we support it at home?"]];
+const KEY="sssr1";let st={},nt={},cur=null,T="road";
+try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");st=d.st||{};nt=d.nt||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({st,nt}))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const stat=i=>st[i]||0,LBL=["Not started","Practicing","Got it"];
+const cnt=n=>S.reduce((a,_,i)=>a+(stat(i)==n?1:0),0);
+function nextIdx(){let p=S.findIndex((_,i)=>stat(i)==1);return p>=0?p:S.findIndex((_,i)=>stat(i)!=2)}
+function tab(t){T=t;cur=null;draw()}
+function setS(i,v){st[i]=v;save();draw()}
+function open(i){cur=cur===i?null:i;draw();const e=document.getElementById("sk"+i);if(e)e.scrollIntoView({block:"nearest"})}
+function note(i,v){nt[i]=v;save()}
+function det(i){const s=S[i],n=S.findIndex((_,j)=>j>i&&stat(j)!=2);
+return `<div class="det"><p>${esc(s[2])}</p><h3>Try at home</h3><ol>${s[3].split("|").map(a=>`<li>${esc(a)}</li>`).join("")}</ol>
+<h3>You will know they are ready for the next step when</h3><ul>${s[4].split("|").map(a=>`<li>${esc(a)}</li>`).join("")}</ul>
+<h3>Ask the therapist or teacher</h3><p class="ask">${esc(s[5])}</p>
+<div class="st" role="group" aria-label="Status">${LBL.map((l,k)=>`<button aria-pressed="${stat(i)==k}" onclick="setS(${i},${k})">${l}</button>`).join("")}</div>
+<label for="n${i}"><b>Your notes</b> (what worked, what to tell the team)</label><textarea id="n${i}" oninput="note(${i},this.value)">${esc(nt[i]||"")}</textarea>
+${n>=0?`<p class="nx">Coming up next: <button class="link" onclick="cur=${n};T='road';draw()">${esc(S[n][1])}</button>. Many children work on more than one skill at once, so use this as a guide, not a rule.</p>`:`<p class="nx">This is the last skill on the roadmap. Keep practicing in real life with friends.</p>`}</div>`}
+function road(){let h="";LV.forEach((l,k)=>{const ids=S.map((s,i)=>s[0]==k?i:-1).filter(i=>i>=0),g=ids.filter(i=>stat(i)==2).length;
+h+=`<div class="lv"><h2>${l[0]}</h2><span>${l[1]} · ${g} of ${ids.length} done</span></div><div class="path">`;
+ids.forEach(i=>{h+=`<div class="sk s${stat(i)}" id="sk${i}"><button class="row" aria-expanded="${cur===i}" onclick="open(${i})"><b>${esc(S[i][1])}</b><span class="tag">${LBL[stat(i)]}</span></button>${cur===i?det(i):""}</div>`});h+="</div>"});return h}
+function next(){const i=nextIdx();if(i<0)return `<div class="card"><h2>All skills marked as done</h2><p>Wonderful. Keep practicing in real settings, and revisit any skill that feels shaky. Share your notes with the team.</p></div>`;
+const up=[];for(let j=i+1;j<S.length&&up.length<2;j++)if(stat(j)!=2)up.push(j);
+return `<div class="card"><h2>${stat(i)==1?"Keep going with":"Start here:"} ${esc(S[i][1])}</h2><p class="sub">${LV[S[i][0]][0]}</p>${det(i)}</div>
+<h3 style="margin:18px 0 8px">Coming up after that</h3>${up.map(j=>`<div class="sk" style="margin-bottom:8px"><button class="row" onclick="T='road';cur=${j};draw()"><b>${esc(S[j][1])}</b><span class="tag">${LV[S[j][0]][0].split(":")[0]}</span></button></div>`).join("")||"<p class='sub'>Nothing after this one.</p>"}`}
+function brief(){const p=S.map((_,i)=>i).filter(i=>stat(i)==1),g=S.map((_,i)=>i).filter(i=>stat(i)==2),n=nextIdx();
+let t="Questions for our child’s team\n\nWhere we are at home\n";
+t+=g.length?"Skills we feel are solid: "+g.map(i=>S[i][1]).join("; ")+"\n":"Skills solid at home: none marked yet\n";
+t+=p.length?"Currently practicing: "+p.map(i=>S[i][1]).join("; ")+"\n":"";
+const withN=p.concat(g).filter(i=>nt[i]);if(withN.length)t+="\nOur notes\n"+withN.map(i=>"- "+S[i][1]+": "+nt[i]).join("\n")+"\n";
+t+="\nQuestions\n";let q=p.slice(0,4).map(i=>"- "+S[i][5]);if(n>=0&&!p.includes(n))q.push("- Are they ready to start “"+S[n][1]+"”? "+S[n][5]);
+q=q.concat(["- Which of these skills are you working on, and what are the goals for the next few months?","- Are the skills at home matching what you see at school or in sessions?","- What should we practice at home this month, and what should we leave to you?","- What signs would tell you it is time to move on, or to slow down?"]);
+return t+q.join("\n")}
+function talk(){return `<div class="card"><h2>Meeting prep</h2><p>This list is built from the skills you marked as practicing and your notes. Copy it into a message or take it to your next meeting.</p></div><div class="out" id="out">${esc(brief())}</div><button class="cta" onclick="cp()">Copy this list</button><span id="cm" class="sub" role="status"></span>`+MORE()}
+function cp(){const t=document.getElementById("out").innerText,m=document.getElementById("cm");
+const f=()=>{try{const r=document.createRange();r.selectNodeContents(document.getElementById("out"));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent="Selected. Press copy on your device."}catch(e){}};
+try{navigator.clipboard.writeText(t).then(()=>m.textContent="Copied.",f)}catch(e){f()}}
+function draw(){const a=cnt(2),p=cnt(1),n=S.length;
+document.getElementById("prog").innerHTML=`<b>${a} of ${n} skills done</b>${p?` · ${p} practicing`:""}<div class="bar" role="img" aria-label="${a} done, ${p} practicing of ${n}"><i style="width:${a/n*100}%;background:var(--ok)"></i><i style="width:${p/n*100}%;background:var(--pr)"></i></div><span class="sub">Tap a skill to see what to try, what readiness looks like and what to ask the team.</span><p class="sub" style="margin:10px 0 0">Show guidance for:</p><div class="st" role="group" aria-label="Age group" style="margin:6px 0 0">${[["y","Younger child (3 to 7)"],["o","Older child (8 and up)"]].map(a=>`<button aria-pressed="${ag==a[0]}" onclick="setAg('${a[0]}')">${a[1]}</button>`).join("")}</div>`;
+document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t==T));
+document.getElementById("app").innerHTML=T=="road"?road():T=="next"?next():talk()}
+const IC=["👂","👉","👀","👋","🪞","🔄","🙋","⏳","❓","💬","😊","📏","🤝","🧱","🎲","🏡","💭","🎭","🕊️","📱","📣"],LI=["🌱","🧸","💬","🤝","🌳"];
+const X=[
+["N:Kitchen, 3 feet away. Your child is stacking blocks.|P:Mia!|N:She glances up. You smile and hold up the bubbles.|P:You looked! Bubbles!","Ignores you completely~Get closer, say the name once (not over and over), and make it the signal that something fun happens. If you are unsure about hearing, ask the pediatrician.|Only responds to one person~Have other family members use the same fun routine."],
+["N:Walking outside.|P:Look, a dog! *points*|N:Your child follows your finger and sees the dog.|C:Dog!|N:Then they look back at you. That glance is the skill.","Looks at your finger, not the thing~Point closer to the object, tap it, and move slowly.|Points only to ask for things~Narrate when they point: “You found a plane!” and pause for a look."],
+["P:*holds a toy near your eyes* Ready?|C:*glances at your face*|P:Got it! Here you go.|N:A quick glance, rewarded, is a win.","Gets distressed~Stop, lower the demand, and praise looking toward your face instead.|Only looks when told to~Use games where looking happens naturally, like peekaboo and tickles."],
+["N:At the door, grandma arrives.|P:Wave with me! Hi, Grandma!|C:*waves*|N:Grandma waves back with a big smile, which rewards the wave.","Won’t greet new people~Practice with family first, then one friendly visitor.|Says the same words every time~That is fine to start. Add small changes later (“hey”, “hello”)."],
+["N:Floor play.|P:*pushes a car* Vroom!|C:*pushes a car*|P:You copied me! Now you go and I copy you.","Doesn’t copy~Copy them first until they notice, then add one small change.|Only copies the same toy~Offer duplicates of their favorite toy to play side by side."],
+["P:My turn! *rolls the ball* Your turn!|C:*rolls it back*|P:*shows a “my turn” card* My turn… and your turn!|N:Keep it short: three turns, then done.","Grabs the item~Use a timer and a visual card. Start with a favorite item that they hand back after one turn.|Upset when the turn ends~Give a one-minute warning and a first-then (“then snack”)."],
+["N:The snack jar is closed.|C:*pushes the jar to you*|P:You need help! Say “help please” or tap the picture.|C:Help please.|P:Yes! *opens it right away*","Cries instead of asking~Wait a few seconds, model the words, then help. Respond fast so they learn it works.|Asks only at home~Practice with grandparents and at the playground."],
+["P:First lunch, then iPad. *shows a first-then card*|C:*grumbles, then eats*|P:You waited! iPad time.","Meltdowns during waits~Make the wait tiny and visual, then add 30 seconds each week.|Doesn’t believe “later”~Always follow through so “later” can be trusted."],
+["P:What do you want for dinner?|C:Pasta.|P:Now ask me!|C:What do you want?|P:Pizza! Thanks for asking.","Repeats the question back~Give a short model answer for them to copy, then fade it.|Can’t answer “why”~Start with “what” and “who” and add “why” slowly."],
+["P:I saw a dog today.|C:I like dogs.|P:Me too! What color was your favorite?|N:One comment each is a real conversation.","Talks only about their interest~Join their interest first, then add one related question. Use a “my topic, your topic” timer.|Recites lines~Respond to the meaning and model a new line."],
+["N:Reading a book.|P:He’s crying. How does he feel?|C:Sad.|P:Right. What could help him?|N:Linking a feeling to a cause is the next step.","Faces are hard to read~Start with big feelings and clear pictures, add body clues later.|Feeling words don’t match the face~Label real moments: “You’re stomping. Maybe you feel angry.”"],
+["N:Waiting in line.|P:Arm’s length! Stretch your arm.|C:*steps back*|P:Perfect. Friends feel comfy when we stand there.","Stands too close~Use a floor mark or a hula hoop.|Hugs everyone~Teach a high five for school and hugs for family."],
+["N:At the playground.|P:Watch with me. They’re building a sand castle.|C:Can I play?|N:If they say yes, great. If no, try again later or find another game.","Freezes at the edge~Rehearse at home with toys, then go with a peer buddy.|Leaves upset after a “no”~Role-play “That’s okay, maybe next time” with a calming plan."],
+["N:Two kids, one box of blocks.|P:You build the tower, she builds the door.|C:*adds a block*|P:Look what you made together!","Won’t share favorite things~Put special toys away before a friend arrives.|Upset when others take a turn~Use a sand timer so turns are fair and visible."],
+["N:A board game.|C:*frowns when losing*|P:Take a breath. Say “good game.”|C:Good game.|P:Nice job. Play again?","Quits or flips the board~Play a short game, stop before big feelings, and name what to do instead.|Needs to win~Practice losing in tiny stakes, like one round of a quick game."],
+["N:A 30-minute playdate.|P:*sets out a favorite toy, a snack and a quiet corner*|N:Two kids build with blocks. A timer says five more minutes.|P:Great ending. We’ll invite her back.","Overwhelmed by noise~Keep it small, at home, with a quiet corner.|Plays alone~Allow side-by-side play and set up one shared activity."],
+["N:Hide and seek with a toy.|P:I can’t see the toy. What do I know?|C:You don’t know.|P:Yes! People know different things.","Assumes everyone knows what they know~Use stories and ask “What does she know?”|Struggles to guess feelings~Name your own feelings out loud as you act them out."],
+["N:A friend says “Nice shoes!” with an eye roll.|P:Tone matters. Did that sound nice?|C:No.|P:Good ear! When unsure, ask “Are you joking?”","Takes words literally~Teach one idiom a week with a funny drawing.|Gets teased without noticing~Teach “Are you joking?” and telling an adult."],
+["N:Two kids want the same toy.|P:What’s the problem?|C:I want it too.|P:Great words! Let’s take two minutes each.","Blames or shouts~Practice a script when calm: “I felt… I need…”|Apologizes without meaning it~Teach “what happened, how to fix it.”"],
+["N:Group chat after school.|P:Ask your friend something about her day.|C:How was your soccer game?|P:That shows you care.","Only talks about their own topic~Plan one question about the friend before each chat.|Unsafe online contacts~Set rules: no private info, and share chats with a trusted adult."],
+["N:A classmate takes their lunch.|C:No, thank you. That’s mine.|P:Brave! Who do you tell if they don’t stop?|C:My teacher.","Can’t say no~Role-play with a toy and use a short, calm phrase.|Doesn’t tell an adult~Make a short list of trusted adults and rehearse."]];
+let ag="y";try{ag=localStorage.getItem("sssr1a")||"y"}catch(e){}
+function setAg(v){ag=v;try{localStorage.setItem("sssr1a",v)}catch(e){}draw()}
+const W=[
+"Responding to their name is the earliest sign that a child can shift attention from an activity to a person. It opens the door to nearly everything that follows: following directions, learning from you and, later, noticing when a peer is trying to connect.",
+"Shared attention is the ability to look at something together, with you checking their reaction and them checking yours. It is how children pick up words, emotions and what is worth noticing, and it is one of the strongest early foundations for language and social growth.",
+"Eye contact is one social signal among many, and for many autistic children it is uncomfortable or hard to combine with listening. The aim is not constant staring but brief, comfortable moments of connection. Looking toward a face, or showing they are listening in their own way, often matters more.",
+"A greeting is a small, predictable script that opens every social exchange. Because it is brief and repeatable, it is an easy place to build confidence, and it signals to others that your child is open to connecting.",
+"Children learn play, language and social habits by copying. Imitation also tells the other person that you noticed them, so it is an early form of connection. Playing beside another child comes before playing with them, and that stage is valuable, not a setback.",
+"Turn taking is the structure underneath conversation, games and friendship: I act, you act, we both wait. It teaches patience, fairness and watching another person, which makes it one of the most useful skills to practice early and often.",
+"Learning to ask for what they want or need, through words, signs, pictures or a device, replaces frustration with communication. Each successful request teaches a child that reaching out to another person works, which motivates further social effort.",
+"Everyday life involves waiting and hearing ‘no’ or ‘not now’. Visual supports make time concrete for children who find abstract waiting hard, and keeping your promises helps because they learn that delayed does not mean denied.",
+"Questions are how people show interest. Answering lets your child take part, and asking turns them from a responder into an initiator. Question types build in difficulty, from what and who to why and how, so progress is gradual.",
+"Real conversation is an exchange of ideas, not a quiz or a monologue. It needs listening, adding something related and noticing when the other person wants a turn. Starting from your child’s interests makes this feel natural rather than like work.",
+"Recognizing emotions in yourself and others is the base for empathy, friendship and self-regulation. Many autistic children find faces and tone harder to read, so clear pictures, labeling real moments and linking feelings to causes help more than abstract explanations.",
+"The unwritten rules about distance and body language are rarely taught directly, yet peers react strongly to them. Making the rules explicit, with concrete markers like arm’s length, protects your child from awkward moments and helps others feel comfortable.",
+"Entering a group of children who are already playing is one of the hardest social moves for anyone. A simple script and a plan for a possible ‘no’ lower the stakes. Many children succeed first with one familiar peer before trying a group.",
+"Sharing and cooperating mean balancing your own wants against someone else’s. Structured activities with clear roles and visible fairness, such as timers and shared goals, work better than open-ended instructions to ‘be nice’.",
+"Losing, making mistakes and changes of plan are common triggers for strong reactions. Practicing in small, safe doses with a calm routine gives your child a toolkit, and a good-sport phrase gives them something to say when feelings run high.",
+"Friendships grow from repeated, comfortable time together. Short, planned playdates built around a shared interest, with a quiet space and a clear ending, make success likely and keep both children wanting to meet again.",
+"Perspective taking means understanding that other people have thoughts, knowledge and feelings different from our own. It underpins empathy, fairness, humor and conflict resolution, and it develops gradually through stories, play and talking about why people act as they do.",
+"Much of social meaning lives outside the literal words: tone of voice, sarcasm, idioms and jokes. Literal thinking has real strengths, but it can leave children confused or targeted for teasing. Teaching the clues explicitly, and a safe way to check meaning, builds confidence.",
+"Disagreements are a normal part of friendship, and the ability to repair them is what keeps friendships going. Scripts for stating the problem, listening and finding a fair fix give your child a clear path when emotions are high.",
+"Friendship needs give and take: showing interest in the other person, staying in touch and respecting boundaries. As children grow, much of this happens in group chats and games, which adds new rules and new risks that need clear family guidelines.",
+"Self-advocacy is knowing what you need and saying so: asking for a break, saying no, or telling a trusted adult when something feels wrong. It protects your child’s wellbeing and builds the independence they will need as they grow."];
+const AGE=[
+["Use play and fun rewards at close range; a response within a few seconds is a win. Expect to practice many times a day inside routines.","Usually not a gap, but a child who still misses their name may be absorbed or anxious. Check hearing and attention, and try a quiet signal like a tap on the shoulder."],
+["This is a priority at this age. Join their play, follow their focus, and point and comment during routines like snack time and books.","Look for the older form: checking whether you are listening, sharing interests and noticing what others in a group are focused on. Shared hobbies and videos are good practice."],
+["Keep it playful and never demand it. Face games and bubbles held near your eyes create natural glances.","Explain that it signals listening, and offer alternatives such as looking at the face, nodding or saying ‘I’m listening’. Let them choose what is comfortable; the goal is connection, not hiding differences."],
+["A wave and a single word or sign is plenty. Adults prompt it daily at fixed times, such as arrivals and departures.","Teach age-fitting greetings (‘hey’, a fist bump, a nod) and the next step: a follow-up like ‘how was your weekend?’."],
+["A main way of learning at this age. Copying actions, sounds and songs leads toward pretend play.","This becomes copying social habits: how peers talk, dress and play. Watch a trusted peer or a video together, discuss what they do, then try it."],
+["Short, adult-led games with objects, like rolling a ball or stacking blocks, supported by visual ‘my turn’ cards.","Move to conversation turns and group games, including not interrupting and passing the talking turn. Board games and video games are good practice."],
+["Pick one clear method (words, signs, pictures or a device) and respond right away so they see it works.","Extend to asking adults and peers at school, and for breaks and help with homework, in polite, age-fitting ways. Plan what to do if the first person is busy."],
+["Use timers, first-then boards and tiny waits with praise.","Bring in schedules, homework routines and flexible plans. Explain a change in advance and offer choices within it."],
+["Short, concrete questions about the here and now, with picture choices if needed.","Move to open and personal questions and follow-ups, and learn which topics suit which person. Practice with family before peers."],
+["Often single exchanges during play. Comment alongside their activity and pause for their reply.","Teach how to start, join, change and end a conversation, and how to notice boredom cues. Interest clubs are a safe place to practice."],
+["Use pictures, mirrors and stories to label basic feelings: happy, sad, angry and scared.","Add mixed and subtle feelings (embarrassed, left out, anxious), reading body language and noticing their own early warning signs of stress."],
+["Use floor markers and simple rules like ‘hands to self’ during play.","Teach the unwritten rules around group spacing, privacy, touch and online boundaries, including puberty-related topics, calmly and early."],
+["Adults help set up games and invite another child in. The child learns by watching first, then joining.","Teach how to read whether a group is open, how to wait for a gap and how to leave gracefully. Interest-based groups make joining much easier."],
+["Structured shared tasks and swapping toys, with an adult guiding fairness.","Group projects, team games and compromise on plans. Teach how to disagree politely and take a role in a group."],
+["Keep games short with wins and losses evenly balanced, a calm phrase, and a hug or a break afterward.","Peers notice more, so teach good-sport phrases and discreet ways to calm down (breathing, stepping away). Address perfectionism and fear of mistakes at school."],
+["Parent-arranged, short and at home, with one child and an activity chosen in advance.","Let them choose friends and activities, agree an exit plan, and look beyond home to clubs, sports, gaming or robotics groups."],
+["Seeds only: simple ‘she wants, he knows’ games with toys and books.","A core skill at this age. Use social stories, comics and TV, and talk through other people’s views before reacting."],
+["Not a focus yet. Use silly voices and exaggerated tone and faces in play.","Important as teasing and slang increase. Teach slang, sarcasm and the difference between joking and bullying, and what to do if they can’t tell."],
+["Calm-down time, simple phrases like ‘stop, I don’t like it’, and adult help finding a fair fix.","Teach problem-solving steps, repairing a friendship after a fight and how to tell when a conflict needs an adult."],
+["Too early for most. Focus on enjoying shared play and showing things to a friend.","A key area for older children: staying in touch, reciprocal chat, group chats and gaming safety. Agree family online rules and revisit them as they grow."],
+["Teach the basics: ‘stop’, ‘no’, ‘I need help’, body safety and the names of safe adults.","Build real independence: explaining their needs at school, asking for accommodations and spotting unsafe situations, with them leading their own plan."]];
+function AG(i){const a=AGE[i],L=[["y","\ud83e\uddf8 Younger child (about 3 to 7)",a[0]],["o","\ud83c\udf92 Older child (8 and up)",a[1]]].sort((p,q)=>(q[0]==ag)-(p[0]==ag));
+return `<p class="sub">Match the skill to your child\u2019s language and play level, not only their age. A 10-year-old working on early skills may need the younger approach.</p>`+L.map(p=>`<div class="ch" ${p[0]==ag?'style="border:2px solid var(--ac)"':""}><b>${p[1]}${p[0]==ag?" (selected)":""}</b><p style="margin:6px 0 0">${esc(p[2])}</p></div>`).join("")}
+const OS=[
+"N:Your teen is gaming with headphones on.|P:*steps into view and waves* Hey, dinner in five.|C:*pulls one headphone off* Okay.|N:A visible wave plus their name is respectful and works better than shouting.",
+"N:Watching a video together.|C:Look at this part!|P:*looks at the screen* Ha, that was great. What made you pick it?|N:They are showing you what they enjoy, and you are showing interest.",
+"N:Before a class presentation.|P:You don’t have to stare at anyone. Pick the back wall or glance at one friendly face.|C:*glances up now and then*|N:Looking toward people shows you’re listening, and that is enough.",
+"N:Morning in the school hallway.|C:Hey, how was your weekend?|N:A classmate smiles and answers.|P:*later* That was a greeting plus a question. How did it feel?",
+"N:Watching lunchtime from a distance.|P:What do the kids do when they sit down?|C:They talk about games.|P:Good observing. Want to try one comment tomorrow?",
+"N:Dinner conversation.|C:And then the level ended. What did you do today?|P:I had a meeting, then a long walk.|N:They shared, asked back and waited. That is turn taking.",
+"N:A hard maths problem in class.|C:*raises a hand* Could you explain step two again?|N:The teacher walks over.|P:*later* Great job asking.",
+"N:Practice is cancelled.|P:I know, that’s disappointing. Here’s the new plan.|C:*takes a breath* Okay. Can I still play later?|P:Yes, at four.",
+"N:Starting a chat at lunch.|C:Did you watch the game last night?|N:A classmate answers, then asks back.|C:*answers, then asks* What was your favorite part?",
+"N:A hobby club meeting.|C:I’m building a new robot.|N:A club mate asks a question about it.|C:It uses sensors. What are you working on?",
+"N:After school.|C:I’m fine.|P:You seem tense. Is it more annoyed or more worried?|C:Worried about the test.|P:Thanks for telling me.",
+"N:A group of friends chatting.|P:Notice how far apart they stand. About an arm’s length.|C:*steps back a little* Like this?|P:Yes. A bit closer with friends, farther with strangers.",
+"N:Lunchtime.|P:Watch first. What are they talking about?|C:A game I know.|C:*waits for a gap* Hey, are you playing that too?|N:If the answer is no, that’s okay. Try again another day.",
+"N:A group project in class.|C:I can do the slides. Who wants the research?|N:Two classmates agree.|P:*later* You offered a role and listened. That’s teamwork.",
+"N:Losing an online match.|C:*sighs, takes a breath*|C:Good game.|P:That was hard. How did you manage it?|C:I took a break.",
+"N:Planning a hangout.|C:Can Sam come over Saturday to play the new game?|P:Sure. How long, and what snacks?|C:Two hours. If it gets loud, I’ll take a break."];
+const OT=[
+"Agree a signal together (a wave, a light flash or a text) rather than calling across the house|Use a gentle tap or a message when they are focused, and give a short warning before you need them|Teach them to answer a classmate or teacher with a nod or ‘yes?’ so it reads as listening",
+"Watch or play something they love together and comment on what they point out|Take turns choosing a video or game to share, and talk about why you chose it|Practice noticing what a friend is looking at or talking about, then commenting on it",
+"Explain that eye contact tells people you’re listening, and agree on what feels comfortable (a glance, the forehead or a nod)|Practice in short, low-pressure moments like ordering food or greeting a teacher|Let them say when it’s too much and respect that, because masking can be exhausting",
+"Rehearse a small menu of greetings (‘hey’, ‘what’s up’, a nod or a fist bump) and match them to the person|Add one follow-up question, like ‘how was your weekend?’, and practice it at home first|Practice goodbyes and ending a chat, such as ‘see you tomorrow’",
+"Watch peers or a show together and notice how they talk, dress and react, then discuss it|Pick one small habit to try (a phrase, a hobby or a greeting) rather than changing everything|Talk about the difference between learning social habits and pretending to be someone else",
+"Play board or card games where waiting is built in, and talk about how it felt|Use a pause rule in chat: say one thing, ask one question, then listen|Practice not interrupting by jotting down a thought and waiting for a gap",
+"Write a short script for asking teachers (‘Could you explain this part again?’)|Role-play with a family member as a busy teacher so they know what to do if told to wait|Practice asking peers for help or a turn in a group, and thanking them afterward",
+"Show the schedule in advance and flag likely changes early|Agree a plan B for upsets (a break, music or a quiet space) before they happen|Practice flexibility with small, low-stakes changes and praise how they handled it",
+"Practice open questions (‘what’, ‘how’, ‘what was your favorite…’) with family first|Learn follow-ups: after an answer, ask one more related question|Write a short list of go-to questions for different people (a classmate, a teacher, a cousin)",
+"Teach how to start, join, change and end a conversation, using a simple sequence|Practice noticing cues that someone is bored or wants to leave, like looking away or short answers|Use interest clubs as a safe place to practice, and debrief afterward",
+"Go beyond the basics to feelings like embarrassed, left out, nervous and disappointed|Use a 1 to 5 scale to rate feelings and notice early warning signs|Discuss characters in shows or games: what do they feel and what would help",
+"Teach the circles idea: closer for family, an arm’s length for friends, farther for strangers|Cover privacy, touch consent and online boundaries, including puberty-related topics, calmly and early|Role-play what to do if someone stands too close or touches them without asking",
+"Teach how to tell whether a group is open (facing each other and chatting)|Practice waiting for a gap, adding a related comment and asking a question|Practice leaving gracefully and handling a ‘no’. Interest-based clubs make joining much easier",
+"Practice dividing roles in a project and agreeing who does what|Teach polite ways to disagree (‘I see it differently, can we try both?’)|Use team games or clubs to practice compromise, and debrief afterward",
+"Teach discreet calming tools like breathing, stepping away or a fidget|Practice good-sport phrases for games and school|Talk about perfectionism and mistakes at school, and how to ask for help when stuck",
+"Let them choose the friend and the activity, and plan an exit if they need a break|Start with a short, structured hangout, then build up|Look beyond home to clubs, sports, gaming or robotics groups where friendships form around interests"];
+const SC=i=>ag=="o"&&OS[i]?OS[i]:X[i][0],TR=i=>ag=="o"&&OT[i]?OT[i]:S[i][3];
+function NM(){try{return localStorage.getItem("sssr1n")||""}catch(e){return ""}}
+function setNM(v){try{localStorage.setItem("sssr1n",v)}catch(e){}}
+function said(id,t){const e=document.getElementById(id);if(e)e.textContent=t}
+function prt(){const nm=NM(),d=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+let h=`<h1 style="font-size:1.5rem">Side by Side: progress report</h1><p>${nm?"Child: "+esc(nm)+" \u00b7 ":""}Date: ${d} \u00b7 Age group: ${ag=="y"?"Younger (3 to 7)":"Older (8 and up)"}</p><p>${cnt(2)} of ${S.length} skills marked as done and ${cnt(1)} being practiced.</p>`;
+LV.forEach((l,k)=>{const ids=S.map((s,i)=>i).filter(i=>S[i][0]==k&&stat(i)>0);if(ids.length)h+=`<h2 style="font-size:1.1rem;margin:14px 0 4px">${l[0]}</h2><ul>`+ids.map(i=>`<li><b>${esc(S[i][1])}</b>: ${LBL[stat(i)]}${nt[i]?"<br>Notes: "+esc(nt[i]):""}</li>`).join("")+"</ul>"});
+h+=`<h2 style="font-size:1.1rem;margin:14px 0 4px">Questions for the team</h2><div style="white-space:pre-wrap">${esc((brief().split("\nQuestions\n")[1]||""))}</div><p style="font-size:.85rem;margin-top:16px">Kept by the parent for discussion. Not a clinical assessment.</p>`;
+document.getElementById("rep").innerHTML=h;try{window.print()}catch(e){}}
+function ics(days){const t=(document.getElementById("rt")||{}).value||"18:00",p=t.split(":"),n=new Date();n.setDate(n.getDate()+1);const z=x=>String(x).padStart(2,"0"),ds=""+n.getFullYear()+z(n.getMonth()+1)+z(n.getDate())+"T"+z(p[0])+z(p[1])+"00",u=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",i=nextIdx(),sk=i>=0?S[i][1]:"your current skill";
+const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Side by Side//EN","BEGIN:VEVENT","UID:sbs-"+u+"@sidebyside","DTSTAMP:"+u,"DTSTART:"+ds,"DURATION:PT15M","RRULE:FREQ=WEEKLY;BYDAY="+days,"SUMMARY:Side by Side practice","DESCRIPTION:Ten playful minutes on: "+sk+". Short and relaxed is enough.","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Practice time","END:VALARM","END:VEVENT","END:VCALENDAR"];
+try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar"}));a.download="side-by-side-reminder.ics";document.body.appendChild(a);a.click();a.remove();said("rm","Reminder file created. Open it to add it to your calendar.")}catch(e){said("rm","Could not create the file. Add a repeating calendar reminder yourself: Side by Side practice, 10 minutes.")}}
+function bkc(){const c="SBS1:"+btoa(unescape(encodeURIComponent(JSON.stringify({st:st,nt:nt,ag:ag,nm:NM()})))),e=document.getElementById("bk");e.value=c;e.hidden=false;e.select();
+try{navigator.clipboard.writeText(c).then(()=>said("bm","Copied. Paste it into a message to yourself or the other parent."),()=>said("bm","Select the code above and copy it."))}catch(x){said("bm","Select the code above and copy it.")}}
+function rst(){const v=document.getElementById("rc").value.trim();try{if(v.indexOf("SBS1:")!=0)throw 0;const d=JSON.parse(decodeURIComponent(escape(atob(v.slice(5))))),s2={},n2={};
+for(const k in d.st||{})if(/^\d+$/.test(k)&&k<S.length&&[0,1,2].includes(d.st[k]))s2[k]=d.st[k];
+for(const k in d.nt||{})if(/^\d+$/.test(k)&&k<S.length&&typeof d.nt[k]=="string")n2[k]=d.nt[k].slice(0,2000);
+st=s2;nt=n2;if(d.ag=="o"||d.ag=="y"){ag=d.ag;try{localStorage.setItem("sssr1a",ag)}catch(e){}}if(typeof d.nm=="string")setNM(d.nm.slice(0,40));save();draw();said("rm2","Restored.")}catch(e){said("rm2","That code didn\u2019t work. Copy the whole code, starting with SBS1:")}}
+function MORE(){const f="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--bg);color:var(--ink);margin:6px 0";
+return `<div class="card"><h2>Progress report</h2><p>A one-page summary of what you have marked and noted, plus questions, to bring to a therapist or school meeting.</p><label for="cn"><b>Child\u2019s first name or initials (optional)</b></label><input id="cn" style="${f}" value="${esc(NM())}" oninput="setNM(this.value)"><button class="cta" onclick="prt()">Print or save as PDF</button></div>
+<div class="card"><h2>Practice reminder</h2><p>Your phone\u2019s calendar will remind you. A few short sessions a week usually beat long ones.</p><label for="rt"><b>Time</b></label> <input id="rt" type="time" value="18:00" style="${f};width:auto"><div class="st"><button onclick="ics('MO,TU,WE,TH,FR,SA,SU')">Daily reminder</button><button onclick="ics('MO,WE,FR')">Mon, Wed, Fri</button></div><span id="rm" class="sub" role="status"></span></div>
+<div class="card"><h2>Back up or move your progress</h2><p>Copy a backup code and paste it into a message to yourself or the other parent. On the other phone, paste it below and restore. Changes on one phone do not appear on the other automatically.</p><button class="cta" onclick="bkc()">Copy backup code</button> <span id="bm" class="sub" role="status"></span><textarea id="bk" hidden readonly aria-label="Backup code"></textarea><label for="rc"><b>Restore from a code</b> (replaces what is on this phone)</label><textarea id="rc"></textarea><button class="cta" onclick="rst()">Restore</button> <span id="rm2" class="sub" role="status"></span></div>`}
+let sec=0;const LO={};
+const isOpen=k=>cur!==null&&S[cur][0]==k?true:(k in LO?LO[k]:k==S[Math.max(nextIdx(),0)][0]);
+function see(i){const w=document.getElementById("dt");if(w)w.scrollIntoView({block:"start"})}
+function openSkill(i){cur=cur===i?null:i;sec=0;draw();see()}
+function go(i){T="road";cur=i;sec=0;LO[S[i][0]]=true;draw();see()}
+function det(i){const s=S[i],x=X[i],n=S.findIndex((_,j)=>j>i&&stat(j)!=2),TB=["See it","Try","If it’s hard","Ready?","By age"];let b="";
+if(sec==0)b=`<p>${esc(W[i])}</p>`+SC(i).split("|").map(l=>{const w=l[0],t=esc(l.slice(2));return w=="N"?`<p class="cap">${t}</p>`:`<div class="bub ${w=="C"?"c":""}"><span class="av">${w=="P"?"🧑":"🧒"}</span><div>${t}</div></div>`}).join("");
+else if(sec==1)b=`<ol>${TR(i).split("|").map(a=>`<li>${esc(a)}</li>`).join("")}</ol>`;
+else if(sec==2)b=x[1].split("|").map(c=>{const p=c.split("~");return `<div class="ch">⚠️ <b>${esc(p[0])}</b><div class="fx">💡 ${esc(p[1])}</div></div>`}).join("");
+else if(sec==4)b=AG(i);
+else b=`<p><b>You will know they are ready for the next step when</b></p><ul>${s[4].split("|").map(a=>`<li>${esc(a)}</li>`).join("")}</ul><p><b>Ask the therapist or teacher</b></p><p class="ask">${esc(s[5])}</p>`;
+return `<div class="det" id="dt"><div class="dt"><span class="big">${IC[i]}</span><h2>${esc(s[1])}</h2></div><div class="sec" role="group" aria-label="Sections">${TB.map((t,k)=>`<button aria-pressed="${sec==k}" onclick="sec=${k};draw()">${t}</button>`).join("")}</div>${ag=="y"&&s[0]==4?`<p class="ask">This skill usually comes later. For a younger child, treat it as a seed to plant, not a goal yet.</p>`:""}${b}
+<div class="st" role="group" aria-label="Status">${LBL.map((l,k)=>`<button aria-pressed="${stat(i)==k}" onclick="setS(${i},${k})">${l}</button>`).join("")}</div>
+<label for="n${i}"><b>Your notes</b> (what worked, what to tell the team)</label><textarea id="n${i}" oninput="note(${i},this.value)">${esc(nt[i]||"")}</textarea>
+${n>=0?`<p class="nx">Coming up next: <button class="link" onclick="go(${n})">${esc(S[n][1])}</button>. Many children work on more than one skill at once, so use this as a guide, not a rule.</p>`:`<p class="nx">This is the last skill on the roadmap. Keep practicing in real life with friends.</p>`}</div>`}
+function road(){let h="";LV.forEach((l,k)=>{const ids=S.map((s,i)=>s[0]==k?i:-1).filter(i=>i>=0),g=ids.filter(i=>stat(i)==2).length,o=isOpen(k);
+h+=`<button class="lvh" aria-expanded="${o}" onclick="LO[${k}]=!isOpen(${k});draw()"><span class="dt"><span class="big">${LI[k]}</span><span><b>${l[0]}</b><br><span class="sub">${l[1]}${k==4&&ag=="y"?" \u00b7 Usually comes later for younger children":""}</span></span></span><span class="tag">${g}/${ids.length} ${o?"▾":"▸"}</span></button>`;
+if(o){h+=`<div class="grid">${ids.map(i=>`<button class="tile s${stat(i)}" id="sk${i}" aria-expanded="${cur===i}" onclick="openSkill(${i})"><span class="ic">${IC[i]}</span><b>${esc(S[i][1])}</b><span class="tag">${LBL[stat(i)]}</span></button>`).join("")}</div>`;if(cur!==null&&S[cur][0]==k)h+=det(cur)}});return h}
+draw();
+</script><script>if("serviceWorker"in navigator&&location.protocol.indexOf("http")==0)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});</script>
+</body></html>
